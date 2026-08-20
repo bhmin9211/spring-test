@@ -22,14 +22,21 @@ public class K8sService {
     @Transactional
     public K8sResponseDto getK8sResponseDto(K8sRequestDto k8sRequestDto) {
 
-        DeploymentEntity byNameAndNamespace = deploymentRepository.findByNameAndNamespace(k8sRequestDto.getName(), k8sRequestDto.getNamespace());
+        DeploymentEntity byNameAndNamespace =
+                deploymentRepository.findByNameAndNamespace(k8sRequestDto.getName(), k8sRequestDto.getNamespace());
 
         if (byNameAndNamespace != null) {
             throw new RuntimeException();
-        } else {
-            DeploymentEntity deploymentEntity = deploymentRepository.saveAndFlush(new DeploymentEntity(k8sRequestDto.getName(), k8sRequestDto.getNamespace(), DeploymentStatus.READY.name()));
-            return K8sResponseDto.builder().id(deploymentEntity.getId()).name( deploymentEntity.getName()).namespace(deploymentEntity.getNamespace()).status(deploymentEntity.getStatus()).build();
         }
+
+        DeploymentEntity deploymentEntity = deploymentRepository.save(new DeploymentEntity(k8sRequestDto.getName(), k8sRequestDto.getNamespace(), DeploymentStatus.READY.name()));
+        return K8sResponseDto.builder()
+                .id(deploymentEntity.getId())
+                .name(deploymentEntity.getName())
+                .namespace(deploymentEntity.getNamespace())
+                .status(deploymentEntity.getStatus())
+                .build();
+
 
     }
 
