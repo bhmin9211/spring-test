@@ -9,6 +9,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface DeploymentRepository  extends JpaRepository<DeploymentEntity, Long> {
 
-
    DeploymentEntity findByNameAndNamespace(String name, String namespace);
 }

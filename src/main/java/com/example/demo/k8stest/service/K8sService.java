@@ -21,9 +21,12 @@ public class K8sService {
         K8sResponseDto responseDto = null;
         try {
             DeploymentEntity byNameAndNamespace = deploymentRepository.findByNameAndNamespace(k8sRequestDto.getName(), k8sRequestDto.getNamespace());
-            if (byNameAndNamespace != null)
-                responseDto = K8sResponseDto.builder().name(k8sRequestDto.getName()).namespace(k8sRequestDto.getNamespace()).build();
-
+            if (byNameAndNamespace != null) {
+                throw new RuntimeException();
+            } else {
+                DeploymentEntity deploymentEntity = new DeploymentEntity(k8sRequestDto.getName(),k8sRequestDto.getNamespace(),"READY");
+                return K8sResponseDto.builder().name(deploymentEntity.getName()).namespace(deploymentEntity.getNamespace()).build();
+            }
         } catch (RuntimeException e) {
             log.error("Runtime Error ", e);
         }

@@ -7,11 +7,14 @@ import jakarta.persistence.GenerationType;
 
 
 import jakarta.persistence.Id;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 
 @Getter
 @Entity
+@NoArgsConstructor
 public class DeploymentEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,4 +22,12 @@ public class DeploymentEntity {
     String name;
     String namespace;
     String status;
+
+    @Builder
+    public DeploymentEntity(String name, String namespace, String status) {
+        this.name = name;
+        this.namespace = namespace;
+        this.status = status;
+    }
+
 }
