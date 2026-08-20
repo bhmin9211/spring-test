@@ -18,19 +18,15 @@ public class K8sService {
     private final DeploymentRepository deploymentRepository;
 
     public K8sResponseDto getK8sResponseDto(K8sRequestDto k8sRequestDto) {
-        K8sResponseDto responseDto = null;
-        try {
-            DeploymentEntity byNameAndNamespace = deploymentRepository.findByNameAndNamespace(k8sRequestDto.getName(), k8sRequestDto.getNamespace());
-            if (byNameAndNamespace != null) {
-                throw new RuntimeException();
-            } else {
-                DeploymentEntity deploymentEntity = new DeploymentEntity(k8sRequestDto.getName(),k8sRequestDto.getNamespace(),"READY");
-                return K8sResponseDto.builder().name(deploymentEntity.getName()).namespace(deploymentEntity.getNamespace()).build();
-            }
-        } catch (RuntimeException e) {
-            log.error("Runtime Error ", e);
+
+        DeploymentEntity byNameAndNamespace = deploymentRepository.findByNameAndNamespace(k8sRequestDto.getName(), k8sRequestDto.getNamespace());
+        if (byNameAndNamespace != null) {
+            throw new RuntimeException();
+        } else {
+            DeploymentEntity deploymentEntity = deploymentRepository.saveAndFlush(new DeploymentEntity(k8sRequestDto.getName(), k8sRequestDto.getNamespace(), "READY"));
+            return K8sResponseDto.builder().name(deploymentEntity.getName()).namespace(deploymentEntity.getNamespace()).status(deploymentEntity.getStatus()).build();
         }
-        return responseDto;
+
     }
 
 
