@@ -15,16 +15,19 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class K8sService {
 
-    private final DeploymentRepository deploymentRepoistory;
+    private final DeploymentRepository deploymentRepository;
 
     public K8sResponseDto getK8sResponseDto(K8sRequestDto k8sRequestDto) {
-        DeploymentEntity byNameAndNamespace = deploymentRepoistory.findByNameAndNamespace(k8sRequestDto.getName(), k8sRequestDto.getNamespace());
-        if (byNameAndNamespace != null)
-            K8sResponseDto.builder().name(k8sRequestDto.getName()).namespace(k8sRequestDto.getNamespace()).build();
-        else {
-            log.info("K8sResponseDto is null");
+        K8sResponseDto responseDto = null;
+        try {
+            DeploymentEntity byNameAndNamespace = deploymentRepository.findByNameAndNamespace(k8sRequestDto.getName(), k8sRequestDto.getNamespace());
+            if (byNameAndNamespace != null)
+                responseDto = K8sResponseDto.builder().name(k8sRequestDto.getName()).namespace(k8sRequestDto.getNamespace()).build();
+
+        } catch (RuntimeException e) {
+            log.error("Runtime Error ", e);
         }
-        return null;
+        return responseDto;
     }
 
 

@@ -6,6 +6,7 @@ import com.example.demo.k8stest.service.K8sService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -16,7 +17,7 @@ public class K8sController {
 
 
     @PostMapping("/api/deployment")
-    public ResponseEntity<K8sResponseDto> getK8sResponseDto(K8sRequestDto k8sRequestDto) {
+    public ResponseEntity<K8sResponseDto> getK8sResponseDto(@RequestBody K8sRequestDto k8sRequestDto) {
         return  ResponseEntity.ok(k8sService.getK8sResponseDto(k8sRequestDto));
     }
 
